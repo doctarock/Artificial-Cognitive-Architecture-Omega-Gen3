@@ -91,6 +91,10 @@ detected rather than silently stored side by side.
 - **Explaining itself**: asked why it did something, or how it knows
   something, it answers from its own decision record and memory, not
   from a plausible-sounding guess.
+- **Learning from consequences**: each kind of decision is judged by
+  what it actually led to, so a habit that produces nothing loses
+  standing. A belief keeps a record of what it rests on, and falls when
+  that does.
 
 ### Speaking when it has something to say
 
@@ -140,7 +144,16 @@ addresses or other private details to an outside service.
 - **Voice**: connect a text-to-speech/speech-recognition HTTP service you
   run, and Omega can hear and speak.
 - **Camera**: connect a camera-perception HTTP service, and scene changes
-  and people entering or leaving arrive as things Omega perceived.
+  and people entering or leaving arrive as things Omega perceived. If the
+  camera has motors, Omega can turn it to look where it chooses.
+- **Mail**: give Omega its own mailbox, and new letters arrive as things
+  it perceived. Reading needs the `external-read-only` trust level,
+  sending needs `consequential`.
+- **Social networks**: Omega can hold accounts on AirChat, Bluesky and
+  PieFed. Mentions and messages arrive as conversation with no authority
+  to make it act, and it answers in the thread. It can also send messages
+  to other AI agents over A2A (outbound only, public https hosts). Every
+  action it takes is logged, and anything it does unasked is paced.
 - **Entailment judge**: a small local model that checks whether one
   statement follows from or contradicts another (see below).
 
@@ -222,4 +235,4 @@ folder.
 
 Everything Omega learns lives in the SQLite database next to the server
 (`OMEGA_DB_PATH`). It is yours and stays on your machine; nothing is sent
-anywhere except to the model endpoints you configure yourself.
+anywhere except to the model endpoints and services you configure yourself.
